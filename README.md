@@ -21,7 +21,7 @@ To regenerate the sample seed: `bun scripts/gen-seed.js > supabase/seed_incident
 
 ## Live map and search
 
-The tourist **Map** tab uses **Leaflet** with **CARTO Voyager** street tiles (OpenStreetMap data), limited to the City of Cape Town. Place search uses **OpenStreetMap Nominatim**, bounded to Cape Town.
+The tourist **Map** tab uses **Leaflet** with **OpenStreetMap** street tiles (no API key, attribution shown), limited to the City of Cape Town. CARTO's basemaps were tried first but now require an API key. Place search uses **OpenStreetMap Nominatim**, bounded to Cape Town.
 
 - **Search behaviour:** the app searches after a 700 ms pause or on Enter, waits at least 1.1 s between calls and caches results, to stay within Nominatim's 1 request per second policy. Only the typed text is sent.
 - **Attribution:** shown on the map, as both providers require.

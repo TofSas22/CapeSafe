@@ -5,10 +5,12 @@ import { t } from '../lib/i18n.js'
 import { CPT_BOUNDS } from '../lib/places.js'
 import { STEPS } from './PrecinctMap.jsx'
 
-// Live street map (Leaflet + CARTO tiles from OpenStreetMap data), limited to the City of Cape Town.
+// Live street map (Leaflet + OpenStreetMap tiles), limited to the City of Cape Town.
 // Shows the 5 app areas, N2 Exit 18, SAPS stations coloured by tourist-relevant crime, and a searched place.
-const TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+// OpenStreetMap's standard tiles: free, no API key, attribution required. Fine for a demo; for real
+// traffic switch to a keyed provider (see README). CARTO's basemaps now need an API key.
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 const RISK = { high: '#E63946', mid: '#F4A100', low: '#2A9D8F' }
 
 // Tooltips get a DOM node with textContent, so outside text (place names) never becomes HTML.
@@ -32,7 +34,7 @@ export default function LiveMap({ zones, selected, onSelect, place, stations = [
     const m = L.map(el.current, { maxBounds: CPT_BOUNDS, maxBoundsViscosity: 0.8, minZoom: 10, maxZoom: 18, zoomControl: true })
       .setView([-33.935, 18.46], 12)
     let loaded = 0, failed = 0
-    L.tileLayer(TILES, { subdomains: 'abcd', attribution: ATTRIBUTION, maxZoom: 18, detectRetina: true })
+    L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 18 })
       .on('tileload', () => { loaded++ })
       .on('tileerror', () => { if (++failed > 3 && loaded === 0) onOffline?.() })
       .addTo(m)
