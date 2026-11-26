@@ -14,7 +14,7 @@ bun run build
 Without `.env` the app runs in **demo mode**. Its sample data is held in memory, and reports sync live between tabs of the same browser. For a phone + laptop demo, use Supabase:
 
 1. Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use the anon key only, never `service_role`.
-2. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/seed_incidents.sql`, then `supabase/seed_area_baseline.sql` (from the data pack).
+2. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/seed_incidents.sql`, then `supabase/seed_area_baseline.sql` (real SAPS data, built by `scripts/build-saps.js`).
 3. Re-run `seed_incidents.sql` just before the demo. Its times are relative to `now()`.
 
 To regenerate the sample seed: `bun scripts/gen-seed.js > supabase/seed_incidents.sql`.
