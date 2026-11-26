@@ -14,7 +14,7 @@ export const DEMO_DEVICE = 'demo-sarah'
 const DAY = 1440
 const ZONE_POINTS = {
   airport: [-33.9715, 18.6021], cbd: [-33.9249, 18.4241], lionshead: [-33.9356, 18.389],
-  tafelberg: [-33.9628, 18.4098], waterfront: [-33.9036, 18.4207],
+  tafelberg: [-33.9576, 18.403], waterfront: [-33.9036, 18.4207],
 }
 // Noise methods per area. Lion's Head trail_mugging is left out on purpose (planted only).
 const NOISE = {

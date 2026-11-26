@@ -30,7 +30,7 @@ export const ZONES = [
   },
   {
     id: 'tafelberg',
-    lat: -33.9628, lng: 18.4098,
+    lat: -33.9576, lng: 18.4030, // upper cableway station, front of the plateau
     risk: 'mid',
     precincts: ['Cape Town Central', 'Camps Bay'],
     watch: ['trail_mugging', 'car_breakin'],

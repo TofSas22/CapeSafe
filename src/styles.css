@@ -64,7 +64,7 @@ fieldset{ border:0; margin:0; padding:0; min-width:0 }
 .risk-bar{ display:flex; gap:4px }
 .risk-seg{ width:34px; height:10px; border-radius:6px; background:#E9E1D4 }
 .risk-dark .risk-seg{ background:rgba(255,255,255,.25) }
-.on-low{ background:var(--risk-low) } .on-mid{ background:var(--risk-mid) } .on-high{ background:var(--risk-high) }
+.risk-seg.on-low{ background:var(--risk-low) } .risk-seg.on-mid{ background:var(--risk-mid) } .risk-seg.on-high{ background:var(--risk-high) }
 .risk-text{ font-weight:700 }
 
 /* buttons, chips, links */
