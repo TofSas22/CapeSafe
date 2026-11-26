@@ -1,15 +1,17 @@
 import { LANGS, getLang, setLang, t } from '../lib/i18n.js'
 
 // Teal header band: flat Table Mountain silhouette, a yellow sun and the language switcher.
-export default function MountainBand({ children }) {
+// `overlap`: the first card below is pulled up over the band, so the mountain is lifted above it.
+export default function MountainBand({ children, overlap = false }) {
   return (
-    <header className="band">
+    <header className={`band${overlap ? ' band-overlap' : ''}`}>
       <LangSwitch />
       <div className="band-content">{children}</div>
       <svg className="band-art" viewBox="0 0 430 90" preserveAspectRatio="none" aria-hidden="true">
-        <circle cx="340" cy="34" r="22" fill="var(--yellow)" />
-        <path d="M0 90V70l40-14 30 6 34-22 26 4h120l26-6 24 14 40-10 34 18 56 6v24z" fill="var(--teal-dark)" />
-        <path d="M0 90V80l70-6 80 4 90-6 100 6 90-4v16z" fill="#0B3F4B" />
+        <circle cx="398" cy="22" r="17" fill="var(--yellow)" />
+        {/* Seen from the city: Devil's Peak, the flat table, then Lion's Head on the right. */}
+        <path d="M0 90V64l26-8 24-24 14-4 12 7 18-12h166l14 6 22 15 16-4 12-13c7-9 17-8 22 2l8 16 30 12 30 4v26z" fill="#0B3F4B" />
+        <path d="M0 90V78l70-6 80 4 90-6 100 6 90-4v18z" fill="#072E37" />
       </svg>
     </header>
   )

@@ -16,7 +16,7 @@ export default function Home() {
 
   return (
     <main className="screen">
-      <MountainBand>
+      <MountainBand overlap>
         <h1 className="band-title">{t('home.greeting', { name: DEMO_NAME })}</h1>
         <label className="area-select">
           <span className="band-sub">{t('home.area')}</span>

@@ -37,6 +37,9 @@ fieldset{ border:0; margin:0; padding:0; min-width:0 }
 .band-title{ font-size:28px; color:var(--white) }
 .band-sub{ color:#CFE6E8; font-size:15px }
 .band-art{ position:absolute; left:0; right:0; bottom:0; width:100%; height:90px }
+/* Home: the "Safety here today" card covers the band's bottom 56px, so the mountain sits above it. */
+.band-overlap{ padding-bottom:146px; background:linear-gradient(to top, #072E37 56px, var(--teal) 56px) }
+.band-overlap .band-art{ bottom:55px }
 .lang{ position:relative; z-index:2; display:flex; gap:4px; justify-content:flex-end }
 .lang-btn{ min-width:44px; min-height:36px; border-radius:var(--radius-chip); border:1.5px solid rgba(255,255,255,.4); background:transparent; color:var(--white); font-weight:700; font-size:13px; cursor:pointer }
 .lang-on{ background:var(--white); color:var(--teal); border-color:var(--white) }
