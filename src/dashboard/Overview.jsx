@@ -49,11 +49,11 @@ export default function Overview({ incidents, clusters, fresh, baseline, summary
       <p className="note">{t('dash.kpi.note', { sample })}</p>
 
       <div className="grid-2">
-        <Card title={t('dash.ov.heatmap')} note={geo ? t('dash.saps_label') : t('dash.pack_missing')} className="span-row">
+        <Card title={t('dash.ov.heatmap')} note={geo ? t('dash.saps_label', { period: summary?.period || '' }) : t('dash.pack_missing')} className="span-row">
           <PrecinctMap geojson={geo} baseline={baseline} incidents={s.dots} hotspots={s.hotspots} label={t('dash.ov.heatmap_label')} />
           <div className="legend">
-            {geo && <span>{t('dash.ov.legend_saps')}</span>}
-            {geo && STEPS.map((c) => <i key={c} style={{ background: c }} />)}
+            {baseline.length > 0 && <span>{t('dash.ov.legend_saps')}</span>}
+            {baseline.length > 0 && STEPS.map((c) => <i key={c} style={{ background: c }} />)}
             <span className="legend-blob" /> {t('dash.ov.legend_reports')}
             <span className="legend-blob red" /> {t('dash.ov.legend_cluster')} <span className="note">({sample})</span>
           </div>

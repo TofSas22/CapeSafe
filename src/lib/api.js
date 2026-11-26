@@ -156,3 +156,4 @@ export function clusterFor(incident, incidents) {
 }
 
 export { areaBaseline, citySummary, precinctShapes, monthlyTrend } from './sapsData.js'
+export { searchPlaces } from './places.js'

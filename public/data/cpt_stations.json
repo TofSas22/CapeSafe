@@ -1,0 +1,380 @@
+[
+ {
+  "station": "Athlone",
+  "cluster": "Nyanga",
+  "lng": 18.50724,
+  "lat": -33.96157
+ },
+ {
+  "station": "Atlantis",
+  "cluster": "Milnerton",
+  "lng": 18.49318,
+  "lat": -33.56479
+ },
+ {
+  "station": "Belhar",
+  "cluster": "Delft",
+  "lng": 18.64877,
+  "lat": -33.94692
+ },
+ {
+  "station": "Bellville",
+  "cluster": "Bellville",
+  "lng": 18.6221,
+  "lat": -33.90206
+ },
+ {
+  "station": "Bellville South",
+  "cluster": "Delft",
+  "lng": 18.64655,
+  "lat": -33.91541
+ },
+ {
+  "station": "Bishop Lavis",
+  "cluster": "Bishop Lavis",
+  "lng": 18.57224,
+  "lat": -33.94634
+ },
+ {
+  "station": "Bothasig",
+  "cluster": "Bellville",
+  "lng": 18.54346,
+  "lat": -33.85506
+ },
+ {
+  "station": "Brackenfell",
+  "cluster": "Kraaifontein",
+  "lng": 18.68164,
+  "lat": -33.87196
+ },
+ {
+  "station": "Camps Bay",
+  "cluster": "Cape Town",
+  "lng": 18.37672,
+  "lat": -33.95604
+ },
+ {
+  "station": "Cape Town Central",
+  "cluster": "Cape Town",
+  "lng": 18.4231,
+  "lat": -33.92774
+ },
+ {
+  "station": "Claremont",
+  "cluster": "Claremont",
+  "lng": 18.47286,
+  "lat": -33.98442
+ },
+ {
+  "station": "Delft",
+  "cluster": "Delft",
+  "lng": 18.64209,
+  "lat": -33.97502
+ },
+ {
+  "station": "Dieprivier",
+  "cluster": "Wynberg",
+  "lng": 18.46485,
+  "lat": -34.03161
+ },
+ {
+  "station": "Durbanville",
+  "cluster": "Kraaifontein",
+  "lng": 18.64929,
+  "lat": -33.83389
+ },
+ {
+  "station": "Elsies River",
+  "cluster": "Bishop Lavis",
+  "lng": 18.56443,
+  "lat": -33.92441
+ },
+ {
+  "station": "Fish Hoek",
+  "cluster": "Muizenberg",
+  "lng": 18.43492,
+  "lat": -34.13289
+ },
+ {
+  "station": "Goodwood",
+  "cluster": "Bellville",
+  "lng": 18.56195,
+  "lat": -33.90888
+ },
+ {
+  "station": "Gordons Bay",
+  "cluster": "Khayelitsha",
+  "lng": 18.86941,
+  "lat": -34.15908
+ },
+ {
+  "station": "Grassy Park",
+  "cluster": "Wynberg",
+  "lng": 18.49523,
+  "lat": -34.04863
+ },
+ {
+  "station": "Gugulethu",
+  "cluster": "Nyanga",
+  "lng": 18.56331,
+  "lat": -33.97497
+ },
+ {
+  "station": "Harare",
+  "cluster": "Khayelitsha",
+  "lng": 18.6693,
+  "lat": -34.05193
+ },
+ {
+  "station": "Hout Bay",
+  "cluster": "Muizenberg",
+  "lng": 18.35674,
+  "lat": -34.03052
+ },
+ {
+  "station": "Kensington",
+  "cluster": "Cape Town",
+  "lng": 18.51064,
+  "lat": -33.90953
+ },
+ {
+  "station": "Khayelitsha",
+  "cluster": "Khayelitsha",
+  "lng": 18.66599,
+  "lat": -34.02464
+ },
+ {
+  "station": "Kirstenhof",
+  "cluster": "Wynberg",
+  "lng": 18.45524,
+  "lat": -34.07219
+ },
+ {
+  "station": "Kleinvlei",
+  "cluster": "Kuilsrivier",
+  "lng": 18.71879,
+  "lat": -33.9882
+ },
+ {
+  "station": "Kraaifontein",
+  "cluster": "Kraaifontein",
+  "lng": 18.7273,
+  "lat": -33.857
+ },
+ {
+  "station": "Kuilsrivier",
+  "cluster": "Kuilsrivier",
+  "lng": 18.6825,
+  "lat": -33.93231
+ },
+ {
+  "station": "Langa",
+  "cluster": "Bishop Lavis",
+  "lng": 18.52647,
+  "lat": -33.94453
+ },
+ {
+  "station": "Lansdowne",
+  "cluster": "Nyanga",
+  "lng": 18.50523,
+  "lat": -33.99054
+ },
+ {
+  "station": "Lentegeur",
+  "cluster": "Mitchells Plain",
+  "lng": 18.6107,
+  "lat": -34.03613
+ },
+ {
+  "station": "Lingelethu-West",
+  "cluster": "Khayelitsha",
+  "lng": 18.66004,
+  "lat": -34.04298
+ },
+ {
+  "station": "Lwandle",
+  "cluster": "Khayelitsha",
+  "lng": 18.86718,
+  "lat": -34.11561
+ },
+ {
+  "station": "Macassar",
+  "cluster": "Khayelitsha",
+  "lng": 18.76276,
+  "lat": -34.06112
+ },
+ {
+  "station": "Maitland",
+  "cluster": "Cape Town",
+  "lng": 18.48325,
+  "lat": -33.92367
+ },
+ {
+  "station": "Makhaza",
+  "cluster": "Khayelitsha",
+  "lng": 18.70439,
+  "lat": -34.04894
+ },
+ {
+  "station": "Manenberg",
+  "cluster": "Nyanga",
+  "lng": 18.55608,
+  "lat": -33.97186
+ },
+ {
+  "station": "Melkbosstrand",
+  "cluster": "Milnerton",
+  "lng": 18.4481,
+  "lat": -33.72733
+ },
+ {
+  "station": "Mfuleni",
+  "cluster": "Kuilsrivier",
+  "lng": 18.68742,
+  "lat": -33.98106
+ },
+ {
+  "station": "Milnerton",
+  "cluster": "Milnerton",
+  "lng": 18.50175,
+  "lat": -33.87562
+ },
+ {
+  "station": "Mitchells Plain",
+  "cluster": "Mitchells Plain",
+  "lng": 18.62321,
+  "lat": -34.04761
+ },
+ {
+  "station": "Mowbray",
+  "cluster": "Claremont",
+  "lng": 18.47228,
+  "lat": -33.95012
+ },
+ {
+  "station": "Muizenberg",
+  "cluster": "Muizenberg",
+  "lng": 18.46663,
+  "lat": -34.10872
+ },
+ {
+  "station": "Nyanga",
+  "cluster": "Nyanga",
+  "lng": 18.58342,
+  "lat": -33.98896
+ },
+ {
+  "station": "Ocean View",
+  "cluster": "Muizenberg",
+  "lng": 18.34645,
+  "lat": -34.14435
+ },
+ {
+  "station": "Parow",
+  "cluster": "Bellville",
+  "lng": 18.59561,
+  "lat": -33.90469
+ },
+ {
+  "station": "Philadelphia",
+  "cluster": "Paarl",
+  "lng": 18.58239,
+  "lat": -33.66565
+ },
+ {
+  "station": "Philippi",
+  "cluster": "Nyanga",
+  "lng": 18.54054,
+  "lat": -34.00107
+ },
+ {
+  "station": "Philippi East",
+  "cluster": "Nyanga",
+  "lng": 18.60685,
+  "lat": -34.01031
+ },
+ {
+  "station": "Pinelands",
+  "cluster": "Cape Town",
+  "lng": 18.50137,
+  "lat": -33.92691
+ },
+ {
+  "station": "Ravensmead",
+  "cluster": "Delft",
+  "lng": 18.5973,
+  "lat": -33.92226
+ },
+ {
+  "station": "Rondebosch",
+  "cluster": "Claremont",
+  "lng": 18.46833,
+  "lat": -33.96262
+ },
+ {
+  "station": "Samora Machel",
+  "cluster": "Nyanga",
+  "lng": 18.57275,
+  "lat": -34.01742
+ },
+ {
+  "station": "Sea Point",
+  "cluster": "Cape Town",
+  "lng": 18.39946,
+  "lat": -33.90553
+ },
+ {
+  "station": "Simon's Town",
+  "cluster": "Muizenberg",
+  "lng": 18.43659,
+  "lat": -34.19313
+ },
+ {
+  "station": "Somerset West",
+  "cluster": "Khayelitsha",
+  "lng": 18.84466,
+  "lat": -34.07682
+ },
+ {
+  "station": "Steenberg",
+  "cluster": "Wynberg",
+  "lng": 18.47621,
+  "lat": -34.06542
+ },
+ {
+  "station": "Strand",
+  "cluster": "Khayelitsha",
+  "lng": 18.83286,
+  "lat": -34.11592
+ },
+ {
+  "station": "Strandfontein",
+  "cluster": "Mitchells Plain",
+  "lng": 18.57684,
+  "lat": -34.07212
+ },
+ {
+  "station": "Table Bay Harbour",
+  "cluster": "Cape Town",
+  "lng": 18.42454,
+  "lat": -33.91001
+ },
+ {
+  "station": "Table View",
+  "cluster": "Milnerton",
+  "lng": 18.4893,
+  "lat": -33.82635
+ },
+ {
+  "station": "Woodstock",
+  "cluster": "Cape Town",
+  "lng": 18.44814,
+  "lat": -33.92897
+ },
+ {
+  "station": "Wynberg",
+  "cluster": "Wynberg",
+  "lng": 18.46505,
+  "lat": -34.00399
+ }
+]

@@ -40,6 +40,11 @@ export default function PrecinctMap({ geojson, baseline = [], incidents = [], ho
               fill={step(totals.get(nameOf(f)))} stroke="#fff" strokeWidth=".8" fillRule="evenodd" />
           ))
           : <path d={pathFrom(LAND, xy)} fill="#F3EBDD" stroke="#D8CBB5" />}
+        {/* No open precinct boundaries: show each SAPS station as a coloured disc instead. */}
+        {!geojson && baseline.filter((b) => b.lat != null).map((b) => {
+          const [x, y] = xy(+b.lng, +b.lat)
+          return <circle key={b.station} cx={x} cy={y} r="9" fill={step(+b.tourist_relevant_total)} stroke="#fff" strokeWidth="2"><title>{`${b.station}: ${b.tourist_relevant_total}`}</title></circle>
+        })}
         {hotspots.map((h) => {
           const [x, y] = xy(h.lng, h.lat)
           const r = 18 + 50 * Math.sqrt(h.count / maxCount)

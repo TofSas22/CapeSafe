@@ -19,18 +19,33 @@ Without `.env` the app runs in **demo mode**. Its sample data is held in memory,
 
 To regenerate the sample seed: `bun scripts/gen-seed.js > supabase/seed_incidents.sql`.
 
-## Real SAPS data pack (not yet installed)
+## Live map and search
 
-The starter zip and `capesafe-real-data.zip` weren't available when this was built. Until they are added, the police cards, the precinct map and the monthly trend show "not installed" notes. The app itself works. Copy these from the data pack:
+The tourist **Map** tab uses **Leaflet** with **CARTO Voyager** street tiles (OpenStreetMap data), limited to the City of Cape Town. Place search uses **OpenStreetMap Nominatim**, bounded to Cape Town.
 
-| File | Goes to |
-|---|---|
-| `seed_area_baseline.sql` | `supabase/` (the table itself is already defined in `schema.sql`) |
-| `cpt_police_precincts.geojson` | `public/data/` |
-| `cpt_summary.json` | `public/data/` (needs a `city_totals` object; precincts under `precincts`) |
-| `cpt_monthly_*.csv` | `public/data/`. `monthlyTrend()` in `src/lib/sapsData.js` expects `cpt_monthly_<station_slug>.csv`, e.g. `cpt_monthly_sea_point.csv`. Adjust it there if the pack names them differently. |
+- **Search behaviour:** the app searches after a 700 ms pause or on Enter, waits at least 1.1 s between calls and caches results, to stay within Nominatim's 1 request per second policy. Only the typed text is sent.
+- **Attribution:** shown on the map, as both providers require.
+- **Offline:** if tiles fail to load or the device is offline, the map falls back to the built-in SVG map, and search falls back to the 5 CapeSafe areas plus the police stations, so there is no blank screen on stage.
+- **After a search:** the map flies to the place. The card shows the **nearest SAPS police station** with its real figures, and the area tips if a CapeSafe area is within 2 km.
+- **Swapping providers:** the tile and search URLs live in `src/components/LiveMap.jsx` and `src/lib/places.js`. For heavy production traffic, change them to a keyed provider such as MapTiler.
 
-Precinct names are matched case-insensitively against `area_baseline.station`. The GeoJSON name property is detected from `station`, `name`, `COMPNT_NM` and similar keys (`src/components/PrecinctMap.jsx`).
+## Real crime data (SAPS)
+
+The police figures are built from the official **SAPS quarterly crime statistics**, station level (saps.gov.za → Services → Crime Stats). The list and locations of the City's police stations come from the City of Cape Town GIS (Safety_Security MapServer, layer 7).
+
+```sh
+bun scripts/fetch-stations.js                 # -> public/data/cpt_stations.json (63 stations)
+# Download the quarterly *_WEB.xlsx files into data-raw/ (git-ignored), e.g. all 4 quarters of
+# 2025/26 + the latest quarter. Each file has 5 years of monthly counts for its quarter.
+bun scripts/build-saps.js data-raw/*.xlsx     # -> supabase/seed_area_baseline.sql,
+                                              #    public/data/cpt_summary.json, cpt_monthly_<station>.csv
+```
+
+**What the build produces:**
+- **The 12-month period:** the latest 12 months that also have the 12 months before them, for the change %. Currently **Apr 2025 – Mar 2026 vs Apr 2024 – Mar 2025**: 73,120 tourist-relevant crimes metro-wide, −8.4%.
+- **What "tourist-relevant" counts:** common robbery + robbery with aggravating circumstances + theft out of or from a motor vehicle + carjacking + all theft not mentioned elsewhere.
+- **Caveats, also shown on screen:** the figures count all victims, not only tourists. There is no openly licensed precinct boundary data, so precincts are represented by their police station, with nearest-station lookup on the map.
+- **Refreshing:** re-run both scripts when SAPS publishes a new quarter.
 
 ## Demo script
 
@@ -46,4 +61,4 @@ The sample data plants 5 Lion's Head trail muggings, with only 2 inside the 7-da
 
 ## Dependency safety
 
-There are exactly 7 packages, all pinned. `bunfig.toml` enforces `minimumReleaseAge = 7 days` and `exact = true`, and `trustedDependencies: []` stops install scripts from running. Never `bun add` or `bun update`. Install only with `--frozen-lockfile`.
+There are exactly 8 packages, all pinned: the original 7 plus **Leaflet 1.9.4** for the live map. Leaflet was approved as an exception; it has zero dependencies and was released in May 2023. `bunfig.toml` enforces `minimumReleaseAge = 7 days` and `exact = true`, and `trustedDependencies: []` stops install scripts from running. Never `bun add` or `bun update`. Install only with `--frozen-lockfile`.

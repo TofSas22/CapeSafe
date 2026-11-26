@@ -30,6 +30,25 @@ export const MOUNTAINS = [
 // N2 from the city to the airport.
 export const N2 = [[18.432, -33.927], [18.47, -33.934], [18.52, -33.945], [18.56, -33.953], [18.58, -33.959], [18.6, -33.968]]
 
+// Straight-line distance in km between two { lat, lng } points (haversine).
+export function distanceKm(a, b) {
+  const rad = (d) => (d * Math.PI) / 180
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng)
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2
+  return 12742 * Math.asin(Math.sqrt(h))
+}
+
+// The item in `list` closest to `point`, with its distance: { item, km } (or null).
+export function nearest(point, list) {
+  let best = null
+  for (const item of list) {
+    if (item.lat == null || item.lng == null) continue
+    const km = distanceKm(point, { lat: +item.lat, lng: +item.lng })
+    if (!best || km < best.km) best = { item, km }
+  }
+  return best
+}
+
 export function pathFrom(points, xy, close = true) {
   return points.map(([lng, lat], i) => {
     const [x, y] = xy(lng, lat)

@@ -213,3 +213,24 @@ button.chip{ cursor:pointer } button.chip:hover{ border-color:var(--teal) }
 
 @media (max-width:1100px){ .saps-grid{ grid-template-columns:repeat(3,1fr) } .grid-2,.signals{ grid-template-columns:1fr } .kpis{ grid-template-columns:repeat(2,1fr) } }
 @media (max-width:760px){ .dash{ grid-template-columns:1fr } .dash-side{ position:static; height:auto } .dash-main{ padding:18px } .saps-grid{ grid-template-columns:1fr 1fr } }
+
+/* ---------- live map + search ---------- */
+.live-map{ height:min(58vh,420px); width:100%; background:#E8E4DA; display:grid; place-items:center }
+.live-map.leaflet-container{ display:block; font-family:var(--font) }
+.leaflet-container a{ color:var(--teal) }
+.leaflet-tooltip.map-tip{ background:var(--white); border:0; border-radius:var(--radius-chip); padding:2px 10px; font-weight:700; font-size:13px; color:var(--ink); box-shadow:0 2px 6px rgba(0,0,0,.18) }
+.leaflet-tooltip.map-tip::before{ display:none }
+.map-tip-sm{ font-size:11px !important; padding:1px 8px !important }
+.map-tip-place{ background:var(--teal-dark) !important; color:var(--white) !important }
+.leaflet-bar a{ width:40px !important; height:40px !important; line-height:40px !important; font-size:20px !important }
+.search-pad{ padding-top:4px; padding-bottom:4px; position:relative; z-index:1000 }
+.search{ position:relative }
+.search-box{ display:flex; align-items:center; gap:10px; min-height:50px; padding:0 16px; background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-chip); color:var(--muted) }
+.search-box:focus-within{ border-color:var(--teal) }
+.search-box input{ flex:1; border:0; outline:0; background:transparent; font-size:16px; min-height:44px; color:var(--ink) }
+.search-list{ position:absolute; left:0; right:0; top:calc(100% + 6px); margin:0; padding:6px; list-style:none; background:var(--white); border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.15); max-height:320px; overflow-y:auto }
+.search-opt{ display:flex; gap:10px; align-items:flex-start; min-height:48px; padding:10px; border-radius:12px; cursor:pointer; color:var(--teal) }
+.search-opt span{ display:flex; flex-direction:column; color:var(--ink) } .search-opt small{ color:var(--muted); font-size:13px }
+.search-opt.on,.search-opt:hover{ background:var(--teal-tint) }
+.search-state{ padding:10px; color:var(--muted); font-size:14px }
+.saps-line{ display:flex; flex-direction:column; gap:2px; border-top:1px solid #F1EADF; padding-top:10px }
