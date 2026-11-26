@@ -71,6 +71,11 @@ create policy "anon can read baseline" on public.area_baseline
   for select to anon using (true);
 -- No update or delete policies: anon cannot change or remove anything. area_baseline is read-only.
 
+-- Explicit table privileges (newer Supabase projects don't grant these by default).
+revoke all on public.incidents, public.area_baseline from anon;
+grant select, insert on public.incidents to anon;
+grant select on public.area_baseline to anon;
+
 -- ---------- realtime: the dashboard listens for inserts ----------
 do $$ begin
   alter publication supabase_realtime add table public.incidents;
