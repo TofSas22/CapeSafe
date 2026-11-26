@@ -59,6 +59,8 @@ bun scripts/build-saps.js data-raw/*.xlsx     # -> supabase/seed_area_baseline.s
 `findClusters()` in `src/lib/api.js`: **3 or more reports with the same `method` + `area` in the last 7 days** count as a possible syndicate. SOS alerts and "other" never cluster.
 The sample data plants 5 Lion's Head trail muggings, with only 2 inside the 7-day window. That's why Sarah's report is the one that creates the signal live.
 
+**My cases:** for the demo every browser starts as Sarah (device id `demo-sarah`, see `deviceId()` in `src/lib/api.js`), so the Cases screen shows her 4 earlier sample cases, one at each stage, plus anything sent from that browser. They are chosen so they never join a syndicate cluster.
+
 ## Dependency safety
 
 There are exactly 8 packages, all pinned: the original 7 plus **Leaflet 1.9.4** for the live map. Leaflet was approved as an exception; it has zero dependencies and was released in May 2023. `bunfig.toml` enforces `minimumReleaseAge = 7 days` and `exact = true`, and `trustedDependencies: []` stops install scripts from running. Never `bun add` or `bun update`. Install only with `--frozen-lockfile`.

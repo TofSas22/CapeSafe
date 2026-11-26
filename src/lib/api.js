@@ -3,7 +3,7 @@
 // (synced between tabs of one browser with BroadcastChannel).
 import { supabase, demoMode } from './supabase.js'
 import { makeCaseRef } from './caseRef.js'
-import { sampleIncidents, materialize } from './sampleData.js'
+import { sampleIncidents, materialize, DEMO_DEVICE } from './sampleData.js'
 import { ZONE_IDS, zoneById } from '../data/zones.js'
 import { METHODS, CRIME_TYPES, SOS_TYPE, COUNTRIES } from '../data/methods.js'
 import { getLang } from './i18n.js'
@@ -12,12 +12,16 @@ export { demoMode }
 const DAY_MS = 86400000
 
 // ---- device id: anonymous, never a name or email ----
+// For the hackathon demo every browser starts as "Sarah" (DEMO_DEVICE), so "My cases" shows her
+// sample cases alongside any report sent from this browser. A real build would use a random id:
+// 'dev-' + crypto.randomUUID().
+const DEVICE_KEY = 'capesafe.device.v2'
 export function deviceId() {
   try {
-    let id = localStorage.getItem('capesafe.device')
-    if (!id) { id = 'dev-' + crypto.randomUUID(); localStorage.setItem('capesafe.device', id) }
+    let id = localStorage.getItem(DEVICE_KEY)
+    if (!id) { id = DEMO_DEVICE; localStorage.setItem(DEVICE_KEY, id) }
     return id
-  } catch { return 'dev-session' }
+  } catch { return DEMO_DEVICE }
 }
 
 // ---- validation ----

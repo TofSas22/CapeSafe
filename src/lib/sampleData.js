@@ -6,6 +6,10 @@
 //  - Lion's Head trail muggings: 5 in total, only 2 in the last 7 days. Sarah's demo
 //    report makes it 3, so the syndicate signal appears live ("Linked to 2 similar reports").
 //  - Airport follow-home: 4 in the last 6 days, same white VW Polo. Already a signal.
+//  - Sarah's own earlier cases (device 'demo-sarah', see deviceId() in api.js), one per stage,
+//    so the "My cases" screen is populated. Chosen so they never add to a cluster.
+
+export const DEMO_DEVICE = 'demo-sarah'
 
 const DAY = 1440
 const ZONE_POINTS = {
@@ -94,6 +98,18 @@ export function sampleIncidents() {
     if (['smash_grab', 'fake_police'].includes(method) && r() < 0.5) extra.vehicle = pick(CARS)
     add(area, method, ago, extra)
   }
+
+  // Sarah's cases: recent ones use 'other' (never clusters), older ones are outside the 7-day window.
+  const sarah = (area, method, days, status, extra = {}) => add(area, method, Math.round(days * DAY), {
+    device_id: DEMO_DEVICE, visitor_country: 'GB', lang: 'en', flight_home_days: 4, status,
+    called_back_ago: Math.round(days * DAY) - 25,
+    saps_case_no: status === 'called_back' ? null : `CAS ${310 + rows.length}/11/2026`,
+    ...extra,
+  })
+  sarah('waterfront', 'other', 1.1, 'called_back', { crime_type: 'Assault', description: 'A man grabbed my arm outside the Clock Tower and tried to take my bag.' })
+  sarah('airport', 'smash_grab', 8.3, 'saps_case', { description: 'Window smashed at the N2 Borcherds Quarry lights, handbag taken from the back seat.' })
+  sarah('cbd', 'fake_police', 10.6, 'investigating', { vehicle: 'Silver Toyota Corolla', description: 'Two men in plain clothes said they were police and asked to check my wallet.' })
+  sarah('tafelberg', 'car_breakin', 18.4, 'arrest', { description: 'Rental car broken into at the Platteklip Gorge parking. Camera stolen.' })
   return rows
 }
 
